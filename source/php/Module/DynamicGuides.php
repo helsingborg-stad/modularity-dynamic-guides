@@ -20,7 +20,6 @@ class DynamicGuides extends \Modularity\Module
         $this->nameSingular = __('Dynamic guide', 'modularity-dynamic-guides');
         $this->namePlural = __('Dynamic guides', 'modularity-dynamic-guides');
         $this->description = __('Creates dynamic guides.', 'modularity-dynamic-guides');
-        $this->isBlockCompatible = false;
     }
 
     /**
@@ -30,7 +29,7 @@ class DynamicGuides extends \Modularity\Module
     public function data(): array
     {
         $data = [];
-        $fields = get_fields($this->ID);
+        $fields = $this->getFields();
         $data['startPage'] = $this->getStartPageValues($fields);
         $data['endPage'] = $this->getEndPageValues($fields);
         $data['resultsPage'] = $this->getResultsPageValues($fields);
@@ -63,7 +62,7 @@ class DynamicGuides extends \Modularity\Module
         if (!isset($_GET['outcome'])) {
             return false;
         }
-        $outcomes = $fields['dynamic_guide_outcomes'];
+        $outcomes = $fields['dynamic_guide_outcomes'] ?? [];
         $outcomeIndex = $this->getOutcomeIndex($fields);
 
         if ($outcomeIndex === false || empty($outcomes[$outcomeIndex])) {
@@ -106,7 +105,7 @@ class DynamicGuides extends \Modularity\Module
      */
     private function getOutcomeIndex(array $fields)
     {
-        $outcomes = $fields['dynamic_guide_outcomes_hidden'];
+        $outcomes = $fields['dynamic_guide_outcomes_hidden'] ?? '';
         $urlOutcome = stripslashes($_GET['outcome']);
         $urlOutcome = (array) json_decode($urlOutcome, false);
 
@@ -182,9 +181,8 @@ class DynamicGuides extends \Modularity\Module
      */
     private function getStartPageValues(array $fields): array
     {
-        $startPage = !empty($fields['dynamic_guide_start_page']) ? array_merge($this->defaultStartPageValues(), $fields['dynamic_guide_start_page']) : [];
-
-        return $startPage;
+        $values = $fields['dynamic_guide_start_page'] ?? [];
+        return array_merge($this->defaultStartPageValues(), is_array($values) ? $values : []);
     }
 
     /**
@@ -194,9 +192,8 @@ class DynamicGuides extends \Modularity\Module
      */
     private function getEndPageValues(array $fields)
     {
-        $endPage = !empty($fields['dynamic_guide_end_page']) ? array_merge($this->defaultEndPageValues(), $fields['dynamic_guide_end_page']) : [];
-
-        return $endPage;
+        $values = $fields['dynamic_guide_end_page'] ?? [];
+        return array_merge($this->defaultEndPageValues(), is_array($values) ? $values : []);
     }
 
     /**
@@ -206,9 +203,8 @@ class DynamicGuides extends \Modularity\Module
      */
     private function getResultsPageValues(array $fields)
     {
-        $resultsPage = !empty($fields['dynamic_guide_results_page']) ? array_merge($this->defaultResultsPageValues(), $fields['dynamic_guide_results_page']) : [];
-
-        return $resultsPage;
+        $values = $fields['dynamic_guide_results_page'] ?? [];
+        return array_merge($this->defaultResultsPageValues(), is_array($values) ? $values : []);
     }
 
     /**

@@ -1,3 +1,18 @@
+@if (empty($steps) && empty($outcome))
+    @if (current_user_can('edit_modules'))
+        @notice([
+            'type' => 'info',
+            'message' => [
+                'title' => __('Dynamic guide', 'modularity-dynamic-guides'),
+                'text' => __('Add a step to display this guide.', 'modularity-dynamic-guides'),
+            ],
+            'icon' => ['name' => 'info'],
+        ])
+        @endnotice
+    @endif
+    @php return; @endphp
+@endif
+{{-- Guide module (step by step). All data is prepared in Helper\Wizard\ViewModel. --}}
 <div class="dynamic-guide">
 @if(empty($outcome))
     @includeWhen($backgroundImage, 'partials.background-image')
