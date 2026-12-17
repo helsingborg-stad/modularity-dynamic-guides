@@ -38,16 +38,16 @@ class DynamicGuides extends \Modularity\Module
         $data['outcome'] = $this->getOutcome($fields);
         $data['lang'] = $this->getTranslatedViewStrings();
 
+        $data['hasContent'] = !empty($data['steps']) || !empty($data['outcome']);
+
         return $data;
     }
 
-    /**
-     * Return translated strings as an array
-     * @return array
-     */
-    private function getTranslatedViewStrings(): array
+    private function getTranslatedViewStrings(): object
     {
-        return [
+        return (object) [
+            'configurationTitle' => $this->nameSingular,
+            'configurationMessage' => __('Add a step to display this guide.', 'modularity-dynamic-guides'),
             'previousStep' => __('Previous step', 'modularity-dynamic-guides'),
         ];
     }
